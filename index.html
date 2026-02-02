@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín? ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="bg-pink-100 h-screen flex flex-col items-center justify-center font-sans">
+
+    <div id="main-card" class="text-center p-8">
+        <img id="valentine-gif" src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3NHMxYnFoYWtrb2F1aGsybHIwcGtiNTFkZ3c2dXl1azc0amZwZWtvNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/7NS9ubljEclMePHIOB/giphy.gif" 
+             alt="Cute GIF" class="rounded-lg shadow-lg mb-6 w-72 md:w-96 lg:w-[500px] mx-auto">
+        
+        <h1 id="question" class="text-3xl font-bold text-red-600 mb-8">¿Quieres ser mi San Valentín? 🌹</h1>
+
+        <div class="flex flex-wrap justify-center items-center gap-4" id="buttons-container">
+            <button id="yesBtn" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-full transition-all">
+                ¡SÍ!
+            </button>
+            <button id="noBtn" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-6 rounded-full">
+                No
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const gif = document.getElementById('valentine-gif');
+        const question = document.getElementById('question');
+        
+        let noCount = 0;
+        const phrases = [
+            "¿No?", "Me lo pienso..", "¡Te daré muchos besos!", 
+            "¡Vale, vale, te dejaré dormir sin molestarte!!!", "¡Me voy a poner triste!", "🥺"
+        ];
+
+        noBtn.addEventListener('click', () => {
+            noCount++;
+            // 1. Cambiar texto del botón No
+            noBtn.innerText = phrases[Math.min(noCount, phrases.length - 1)];
+            
+            // 2. Hacer crecer el botón Sí
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize * 1.4) + "px";
+            yesBtn.style.padding = (currentSize * 0.8) + "px " + (currentSize * 1.5) + "px";
+            
+            // 3. Opcional: Cambiar GIF a uno triste
+            if(noCount === 1) gif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGN4MzdrMnYwcHI3czlueGh1N2Q4eDVseDQyNW5tZnl4M204N2duNiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/y3QOvy7xxMwKI/giphy.gif";
+        });
+
+        yesBtn.addEventListener('click', () => {
+            question.innerText = "¡SABÍA QUE DIRÍAS QUE SÍ! ❤️";
+            gif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnQyNDQxMXFjMzVyY2k1ZXF2ZHZ6djBhYjk3ZjNlZGVjb2pmb3gwZSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/11sBLVxNs7v6WA/giphy.gif";
+            document.getElementById('buttons-container').classList.add('hidden');
+            
+            // Lanzar confeti
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        });
+    </script>
+</body>
+</html>
